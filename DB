@@ -1,0 +1,50 @@
+CREATE TABLE products (
+   product_id INTEGER PRIMARY KEY AUTOINCREMENT,
+   name TEXT NOT NULL,
+   selling_price REAL
+);
+
+ CREATE TABLE materials (
+   material_id INTEGER PRIMARY KEY AUTOINCREMENT,
+   name TEXT NOT NULL,
+   cost_price REAL
+);
+ 
+ CREATE TABLE specifications (
+   specification_id INTEGER PRIMARY KEY AUTOINCREMENT,
+   product_id INTEGER,
+   material_id INTEGER,
+   quantity REAL,
+   unit TEXT,
+   FOREIGN KEY (product_id) REFERENCES products(product_id),
+   FOREIGN KEY (material_id) REFERENCES materials(material_id)
+);
+
+CREATE TABLE customers (
+   customer_id INTEGER PRIMARY KEY AUTOINCREMENT,
+   name TEXT,
+   inn TEXT,
+   adres TEXT,
+   phone TEXT,
+   salesman INTEGER,
+   buyer INTEGER
+);
+
+CREATE TABLE orders (
+   order_id INTEGER PRIMARY KEY AUTOINCREMENT,
+   date TEXT,
+   customer_id INTEGER,
+   executor TEXT,
+   FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+);
+
+CREATE TABLE order_items (
+   order_item_id INTEGER PRIMARY KEY AUTOINCREMENT,
+   product_id INTEGER,
+   order_id INTEGER,
+   quantity REAL,
+   price REAL,
+   sum_total REAL,
+   FOREIGN KEY (product_id) REFERENCES products(product_id),
+   FOREIGN KEY (order_id) REFERENCES orders(order_id)
+);

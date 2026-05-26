@@ -1,0 +1,14 @@
+SELECT order_id, COUNT(product_id) КоличествоТоваров
+FROM oreder_items oi 
+GROUP order_id
+
+SELECT product_id, SUM(cost_price*quantity) Себестоимость_Товара FROM specifications s 
+JOIN materials m on s.material_id = m.material_id 
+GROUP BY product_id 
+
+SELECT SUM(sum_total) СуммаЗаказа,
+COUNT (distinct oi.product_id) КоличествоТоваов,
+SUM(Себестоимость_Товара) СебестоимостьТоваровВЗаказе
+FROM order_items oi 
+JOIN cte on cte.product_id = oi.product_id 
+WHERE order_id = 1
